@@ -1,0 +1,9 @@
+# Video quay màn hình dung lượng lớn (>100MB)
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db

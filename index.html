@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thương Cảng Tranh Tài</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/harbor.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ===== Màn đăng nhập ===== -->
+  <section id="scr-login" class="screen">
+    <div class="title-banner">
+      <div class="tb-anchor">⚓</div>
+      <div class="tb-main">Thương Cảng</div>
+      <div class="tb-ribbon"><span>Tranh Tài</span></div>
+      <div class="tb-sub">Buôn theo con tàu · Đọc vị tin đồn · Trở thành Đại Gia Bến Cảng</div>
+    </div>
+    <div class="auth-card panel-wood">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Đăng nhập</button>
+        <button class="auth-tab" data-tab="register">Đăng ký</button>
+      </div>
+      <!-- Đăng nhập -->
+      <form id="form-login" class="auth-form" autocomplete="off">
+        <label class="lbl">Tài khoản</label>
+        <div class="inp-wrap"><span>👤</span><input id="li-user" class="inp" maxlength="16" placeholder="Tên tài khoản"></div>
+        <label class="lbl">Mật khẩu</label>
+        <div class="inp-wrap"><span>🔒</span><input id="li-pass" class="inp" type="password" maxlength="32" placeholder="Mật khẩu">
+          <button type="button" class="eye" data-for="li-pass" title="Hiện/ẩn mật khẩu">👁</button></div>
+        <label class="chk"><input type="checkbox" id="li-remember"> Ghi nhớ đăng nhập trên máy này</label>
+        <div class="auth-err" id="li-err"></div>
+        <button type="submit" class="btn btn-gold big">Đăng nhập ➜</button>
+        <div class="known" id="li-known"></div>
+      </form>
+      <!-- Đăng ký -->
+      <form id="form-register" class="auth-form" autocomplete="off" style="display:none">
+        <label class="lbl">Tài khoản <small>(3–16 ký tự: a-z, 0-9, _)</small></label>
+        <div class="inp-wrap"><span>👤</span><input id="rg-user" class="inp" maxlength="16" placeholder="vd: thuyentruong_01"></div>
+        <label class="lbl">Tên thuyền trưởng <small>(hiển thị trong game)</small></label>
+        <div class="inp-wrap"><span>⚓</span><input id="rg-name" class="inp" maxlength="16" placeholder="vd: Thuyền Trưởng Mèo"></div>
+        <div class="two-col">
+          <div><label class="lbl">Mật khẩu</label>
+            <div class="inp-wrap"><span>🔒</span><input id="rg-pass" class="inp" type="password" maxlength="32" placeholder="≥ 4 ký tự"></div></div>
+          <div><label class="lbl">Nhập lại</label>
+            <div class="inp-wrap"><span>🔒</span><input id="rg-pass2" class="inp" type="password" maxlength="32" placeholder="Nhập lại"></div></div>
+        </div>
+        <div class="auth-err" id="rg-err"></div>
+        <button type="submit" class="btn btn-teal big">Tạo tài khoản ✓</button>
+        <p class="hint center">Tài khoản mới bắt đầu với chân dung 🦊 và 1000 điểm hạng.</p>
+      </form>
+    </div>
+    <div class="auth-foot">Dữ liệu tài khoản được lưu trên máy này · v1.2</div>
+  </section>
+
+  <!-- ===== Sảnh chờ ===== -->
+  <section id="scr-lobby" class="screen">
+    <div class="lobby-top">
+      <div class="profile" id="lb-profile">
+        <div class="pf-ava" id="lb-ava">🦊</div>
+        <div class="pf-info">
+          <div class="pf-name" id="lb-name">Name</div>
+          <div class="pf-tier" id="lb-tier">Đồng · 1000 điểm</div>
+        </div>
+      </div>
+      <button class="res res-gold" id="lb-gold-btn" title="Vàng — dùng để mở khóa chân dung"><i class="gold"></i><b id="lb-gold">0</b><span class="plus">+</span></button>
+      <div class="weather-chip" id="lb-weather">☀️ Ban ngày · Trời quang</div>
+      <div class="online"><i class="dot"></i><span id="lb-online">128</span> thuyền trưởng online</div>
+      <button class="btn-icon" id="lb-sound" title="Âm thanh">🔊</button>
+      <button class="btn-icon" id="lb-logout" title="Đăng xuất">⏻</button>
+    </div>
+
+    <div class="lobby-side">
+      <button class="side-btn" data-open="harbor"><span>🏝️</span>Nâng cấp<i class="lv-badge" id="lb-harbor-lv">Cấp 0</i><i class="dot-new" id="lb-harbor-dot"></i></button>
+      <button class="side-btn" data-open="shop"><span>🛍️</span>Cửa hàng<i class="dot-new" id="lb-shop-dot"></i></button>
+      <button class="side-btn" data-open="rewards"><span>🏆</span>Thưởng XH</button>
+      <button class="side-btn" data-open="history"><span>📜</span>Lịch sử</button>
+      <button class="side-btn" data-open="help"><span>❓</span>Luật chơi</button>
+      <button class="side-btn" data-open="profile"><span>✏️</span>Hồ sơ</button>
+    </div>
+
+    <div class="board panel-wood">
+      <div class="board-title"><span>🚢</span> Tranh Tài Thương Cảng</div>
+      <div class="board-body">
+        <div class="season">⏱ Mùa giải kết thúc sau: <b id="lb-season">--</b></div>
+        <p>Mỗi trận có <b>15 chuyến tàu hàng</b> lần lượt cập bến. Hãy mua bán hàng hóa, phân tích giá và <b>tin đồn</b>
+          để kiếm thật nhiều xu, tranh hạng với 7 thuyền trưởng khác.</p>
+        <div class="board-stats">
+          <div><small>Kỷ lục</small><b id="lb-best">0</b></div>
+          <div><small>Số trận</small><b id="lb-matches">0</b></div>
+          <div><small>Top 1</small><b id="lb-wins">0</b></div>
+        </div>
+        <div class="note">Trận xếp hạng thưởng vàng theo hạng + thưởng theo tài sản tích lũy.</div>
+      </div>
+      <div class="board-btns">
+        <button class="btn btn-gold" id="lb-practice">Luyện tập</button>
+        <button class="btn btn-cream" id="lb-ranked">Vào đấu</button>
+      </div>
+      <div class="left-count">Lượt xếp hạng còn lại hôm nay: <b id="lb-left">5</b>/5</div>
+    </div>
+
+    <div class="chat panel-dark">
+      <div class="chat-head">💬 Kênh Bến Cảng <span class="typing" id="chat-typing"></span></div>
+      <div class="chat-log" id="chat-log"></div>
+      <div class="chat-input"><input id="chat-inp" maxlength="80" placeholder="Nhắn gì đó..."><button id="chat-send">Gửi</button></div>
+    </div>
+  </section>
+
+  <!-- ===== Ghép trận ===== -->
+  <section id="scr-queue" class="screen">
+    <div class="queue-box">
+      <div class="wheel">☸</div>
+      <div class="q-title" id="q-title">Đang tìm thuyền trưởng cùng bàn...</div>
+      <div class="q-time">Thời gian đã chờ: <b id="q-time">0s</b></div>
+      <div class="q-slots" id="q-slots"></div>
+      <div class="q-tip" id="q-tip"></div>
+      <button class="btn btn-gold" id="q-cancel">Hủy xếp hàng</button>
+    </div>
+  </section>
+
+  <!-- ===== Trận đấu ===== -->
+  <section id="scr-game" class="screen">
+    <canvas id="game-canvas"></canvas>
+    <div class="g-top">
+      <button class="btn-icon" id="g-leave" title="Rời trận">⟵</button>
+      <div class="g-title">Tranh Tài Thương Cảng <span class="mode-tag" id="g-mode">Xếp hạng</span></div>
+      <div class="g-stat" title="Chuyến tàu"><span>🚢</span><b id="g-ship">1/15</b></div>
+      <div class="g-stat" title="Thời gian còn lại của trận"><span>⏳</span><b id="g-total">06:00</b></div>
+      <button class="g-stat rank" id="g-rankbtn" title="Bảng xếp hạng"><span>🏆</span><b id="g-rank">#1/8</b></button>
+      <button class="btn-icon" id="g-log" title="Nhật ký tin tức">📰</button>
+      <button class="btn-icon" id="g-sound" title="Âm thanh">🔊</button>
+      <button class="btn-icon" id="g-pause" title="Tạm dừng">⏸</button>
+    </div>
+    <div class="g-news" id="g-news"></div>
+    <div class="g-banner" id="g-banner"></div>
+    <div class="g-depart">
+      <div class="g-shipname" id="g-shipname">Tàu Hải Âu</div>
+      <div class="bar"><i id="g-bar"></i></div>
+      <div class="g-depart-txt" id="g-depart-txt">Rời bến sau 00:20</div>
+      <button class="btn btn-cream small" id="g-next">Gọi tàu tiếp ⏩</button>
+    </div>
+    <div class="g-panel panel-wood">
+      <div class="awning"><span>Hàng Trên Tàu</span></div>
+      <div class="ship-goods" id="g-shipgoods"></div>
+      <div class="wh-head">
+        <span class="tag">Kho của tôi</span>
+        <span class="cap">📦 <b id="g-cap">0/100</b><button id="g-expand" class="plus" title="Nâng cấp kho">+</button></span>
+        <span class="cash"><i class="coin"></i><b id="g-cash">10.000</b></span>
+      </div>
+      <div class="wh-goods" id="g-inv"></div>
+    </div>
+  </section>
+
+  <!-- ===== Kết quả ===== -->
+  <section id="scr-result" class="screen">
+    <div class="result-card panel-wood" id="result-card"></div>
+  </section>
+
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/market.js"></script>
+<script src="js/trader.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/lobby.js"></script>
+</body>
+</html>

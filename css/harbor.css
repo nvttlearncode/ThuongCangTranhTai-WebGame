@@ -1,0 +1,27 @@
+/* v1.3 — Nâng cấp Cảng & Đảo, thời tiết */
+.weather-chip { margin-left: auto; color: #fff; font-size: 14px; background: rgba(0,0,0,.45); padding: 6px 12px; border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.2); white-space: nowrap; }
+.weather-chip + .online { margin-left: 0; }
+.lobby-side { gap: 10px; top: 86px; }
+.side-btn { padding: 6px 4px; }
+.side-btn span { font-size: 26px; }
+.lv-badge { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); font-style: normal; font-size: 10px; font-weight: 800;
+  background: linear-gradient(#ffe48a, #f5c242); border: 2px solid #2b1a0e; border-radius: 8px; padding: 0 6px; white-space: nowrap; }
+#bg-canvas.celebrate { animation: celebrate 1.6s; }
+@keyframes celebrate { 0% { filter: brightness(2.2) saturate(1.5); } 100% { filter: none; } }
+
+.modal.harbor { width: 1000px; max-height: 660px; }
+.harbor-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.harbor-card { background: #fffaf0; border: 2px solid #2b1a0e; border-radius: 12px; padding: 8px; box-shadow: inset 0 0 0 2px #e6cf9e, 0 3px 0 rgba(0,0,0,.25);
+  display: flex; flex-direction: column; }
+.harbor-card.using { box-shadow: inset 0 0 0 3px var(--teal), 0 3px 0 rgba(0,0,0,.25); background: #effcf9; }
+.hc-head { font-size: 14px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hc-lv { font-size: 11px; font-weight: 800; color: #fff; background: #3e220d; border-radius: 6px; padding: 1px 6px; }
+.hc-prev { position: relative; border: 2px solid #2b1a0e; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 9; }
+.hc-prev canvas { display: block; width: 100%; height: 100%; }
+.harbor-card.locked .hc-prev canvas { filter: saturate(.55) brightness(.8); }
+.hc-lock { position: absolute; right: 6px; top: 4px; font-size: 18px; filter: drop-shadow(0 2px 2px #000); }
+.harbor-card ul { margin: 8px 0; padding-left: 18px; font-size: 12.5px; line-height: 1.45; flex: 1; }
+.sh-btn.locked { background: #e9dfca; border-color: #c9b998; color: #8a7a5a; cursor: default; }
+.upgrade-done { text-align: center; }
+.ud-icon { font-size: 80px; animation: popIn .5s, bob 2s 0.5s infinite; }
